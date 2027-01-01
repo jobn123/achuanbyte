@@ -1,5 +1,5 @@
-// 公开版只收录通用随笔、可复现的小实验与工具说明。
-const sections={home:'首页',notes:'随笔',videos:'视频',lab:'副业实验',tools:'工具箱',about:'关于我'};
+// 公开版只收录想法、可复现的小实验与工具说明。
+const sections={home:'首页',notes:'想法',videos:'视频',lab:'副业实验',tools:'工具箱',about:'关于我'};
 const entries=[
  {id:'quiet',type:'notes',date:'2027.01.01',title:'好用的小工具，为什么都很安静？',tag:'设计',next:'prompter',
   intro:'用完就能关掉的工具，下次反而更容易被想起。',

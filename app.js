@@ -72,9 +72,9 @@ function buildHero(id){
  let content='', art=sky;
  if(id==='home')content=`${locationTime}
  <h1 class="hello">欢迎来到<span class="handle">${wordmark()}<i></i></span></h1>
- <p>写点随笔，做些副业实验。<br>分享 AI 实操视频，也做些顺手的小工具。</p>
+ <p>写下${sections.notes}，做些副业实验。<br>分享 AI 实操视频，也做些顺手的小工具。</p>
  <div class="buttons"><button class="btn primary" data-act="random">${ic('dice',21)}随便逛逛</button><a class="btn" href="#/tools">${ic('tools',19)}打开工具箱</a></div>`;
- if(id==='notes')content=`<div class="where">${ic('notes')} 精选随笔</div><h1>好用的小工具，<br><em>为什么都很安静？</em></h1><p>用完就能关掉，下次反而更容易想起。</p><div class="buttons"><a class="btn primary" href="#/quiet">读这篇随笔</a><button class="textbtn" data-act="random">${ic('dice')} 随机读一篇</button></div>`;
+ if(id==='notes')content=`<div class="where">${ic('notes')} 精选${sections.notes}</div><h1>好用的小工具，<br><em>为什么都很安静？</em></h1><p>用完就能关掉，下次反而更容易想起。</p><div class="buttons"><a class="btn primary" href="#/quiet">读读这个${sections.notes}</a><button class="textbtn" data-act="random">${ic('dice')} 随机读一条</button></div>`;
  if(id==='tools'){
   content=`<div class="where"><span class="pulse"></span>推荐工具</div><h1>打开就能用的<br><em>口播提词器</em></h1><p>把稿子放在镜头旁，按自己的节奏读。</p><div class="buttons"><a href="#/prompter" class="btn primary">${ic('speaker')}打开工具</a><a href="#/read-aloud" class="textbtn">口播练习</a></div>`;
   art=miniTool();
@@ -120,8 +120,8 @@ function renderList(){
  $$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',filter===x.dataset.filter));
 }
 function archive(id){
- const tabs=id==='home'?{all:'全部',notes:'随笔',lab:'副业实验',tools:'工具箱'}:{all:'全部'};
- const names={home:'最近更新',lab:'实验记录',notes:'全部随笔',tools:'全部工具'};
+ const tabs=id==='home'?{all:'全部',notes:sections.notes,lab:'副业实验',tools:'工具箱'}:{all:'全部'};
+ const names={home:'最近更新',lab:'实验记录',notes:'全部'+sections.notes,tools:'全部工具'};
  return `<section class="wrap archive"><div class="list-bar"><h2>${mark}${names[id]}</h2>
  <div class="filters">${Object.entries(tabs).map(([k,v])=>`<button data-filter="${k}">${v}</button>`).join('')}<button aria-label="我的收藏" title="我的收藏" data-filter="saved">${ic('saved',17)}<span>收藏</span></button></div></div>
  <div id="posts" aria-live="polite"></div></section>`
@@ -144,14 +144,14 @@ function about(){
  return `<section class="wrap about-page">
  <div class="about-head">
   <div><h1>${sections.about}<span class="cursor"></span></h1>
-  <p>你好，我是阿川。平时写代码，也录 AI 教程。<br>这里有我的随笔、副业实验，还有我自己做的小工具。</p></div>
+  <p>你好，我是阿川。平时写代码，也录 AI 教程。<br>这里有我的${sections.notes}、副业实验和自己做的小工具。</p></div>
   <div class="signal" aria-hidden="true"><i></i><img src="./alien.svg" alt="" width="65" height="55"><i></i></div>
  </div>
  ${accountCards()}
  <div class="bio">
   <h2>${mark}从哪开始</h2>
   <div>
-   <p>想看看我最近在做什么，可以读篇<a href="#/notes">随笔</a>，或是看一期<a href="#/videos">视频</a>。如果你也想录口播，可以先看看<a href="#/lab">副业实验</a>里的时间安排，再去<a href="#/tools">工具箱</a>估算稿子时长、打开提词器。</p>
+   <p>第一次来，可以翻翻我的<a href="#/notes">${sections.notes}</a>，或是看一期<a href="#/videos">视频</a>。如果你也想录口播，可以先看看<a href="#/lab">副业实验</a>里的时间安排，再去<a href="#/tools">工具箱</a>估算稿子时长、打开提词器。</p>
    <p>想歇一会儿，回<a href="#/">首页</a>摸摸屋顶上的小猫，或者点开右上角的手柄，接住几颗星星。</p>
   </div>
   <h2>${mark}使用说明</h2>
@@ -235,7 +235,7 @@ modal.addEventListener('cancel',e=>{e.preventDefault();hideDialog()});
 modal.addEventListener('click',e=>{if(e.target===modal&&!(e.clientX>modal.getBoundingClientRect().left&&e.clientX<modal.getBoundingClientRect().right&&e.clientY>modal.getBoundingClientRect().top&&e.clientY<modal.getBoundingClientRect().bottom))hideDialog()});
 const closeBtn=`<button class="iconbtn" data-act="close" aria-label="关闭">${ic('close')}</button>`;
 function openSearch(){
- openDialog(`<div class="query">${ic('search',23)}<input id="query" placeholder="搜索视频、随笔、实验和工具…" aria-label="搜索关键词" autocomplete="off" autofocus>${closeBtn}</div><div id="hits"></div><div class="tips">上下键选择　 Enter 打开　 Esc 关闭</div>`,'palette','全站搜索');
+ openDialog(`<div class="query">${ic('search',23)}<input id="query" placeholder="搜索视频、${sections.notes}、实验和工具…" aria-label="搜索关键词" autocomplete="off" autofocus>${closeBtn}</div><div id="hits"></div><div class="tips">上下键选择　 Enter 打开　 Esc 关闭</div>`,'palette','全站搜索');
  const input=$('#query');let index=0, links=[];
  function select(i){
   if(!links.length)return;
