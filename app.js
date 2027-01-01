@@ -66,7 +66,7 @@ const locationTime=`<div class="where"><span class="pulse"></span>北京时间<s
 const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',timeZone:'Asia/Shanghai'});
 function tick(){let el=$('[data-clock]');if(el)el.textContent=clock.format(new Date())}
 setInterval(tick,1000);
-const sky=`<div class="city"><img class="roof" src="./rooftop.png" alt="像素画，一名程序员和猫坐在屋顶，望着北京的夜景。"><div class="stars"></div>
+const sky=`<div class="city"><picture><source media="(max-width:760px)" type="image/webp" srcset="./rooftop-768.webp"><source type="image/webp" srcset="./rooftop-1536.webp"><img class="roof" src="./rooftop.png" width="1536" height="1024" decoding="async" alt="像素画，一名程序员和猫坐在屋顶，望着北京的夜景。"></picture><div class="stars"></div>
 <button class="hotspot cat" data-act="cat" title="摸摸猫" aria-label="摸摸猫"></button><button class="hotspot moon" data-act="moon" title="许个愿" aria-label="召唤流星雨"></button><span class="meow" role="status"></span></div>`;
 function buildHero(id){
  let content='', art=sky;

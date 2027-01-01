@@ -9,10 +9,17 @@ Object.assign(icons,{
  github:'<path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3c0-1-.3-2-1-2.5 3.5-.6 6-2 6-6 0-1.5-.5-2.6-1.5-3.6.3-1.4.4-2.5 0-3.9-1.6 0-3.4 1.1-4.2 1.6a12 12 0 0 0-4.6 0C8.9 4.1 7.1 3 5.5 3c-.4 1.4-.3 2.5 0 3.9C4.5 7.9 4 9 4 10.5c0 4 2.5 5.4 6 6-.7.5-1 1.5-1 2.5"/>'
 });
 const external='target="_blank" rel="noopener noreferrer"';
-function videoTiles(items){
- return items.map(v=>`<div class="clip">
+function coverImage(v,index,kind){
+ const priority=kind!=='related'&&index<featuredCount;
+ const waitForScroll=kind==='gallery'&&!priority&&'IntersectionObserver' in window;
+ const policy=priority?'loading="eager" fetchpriority="high"':'loading="lazy"';
+ const attr=waitForScroll?'data-src':'src';
+ return `<img width="672" height="378" ${policy} decoding="async" ${attr}="${coverURL(v)}" alt="">`
+}
+function videoTiles(items,kind){
+ return items.map((v,i)=>`<div class="clip">
  <a class="clip-link" href="#/${v.id}" aria-label="播放《${esc(v.title)}》">
-  <div class="clip-art"><img width="672" height="378" loading="lazy" decoding="async" src="./covers/${v.bv}.webp" alt="">
+  <div class="clip-art">${coverImage(v,i,kind)}
    <span class="clip-play">${ic('play',14)}</span><span class="runtime">${v.duration}</span></div>
   <h3>${esc(v.title)}</h3>
  </a>
@@ -23,7 +30,7 @@ function videoShelf(){
  if(!videos.length)return '';
  return `<section class="wrap shelf"><div class="list-bar"><h2>${mark}最新视频</h2>
  <a class="more" href="#/videos">全部视频 ${ic('arrow',18)}</a></div>
- <div class="clip-grid">${videoTiles(videos.slice(0,3))}</div></section>`
+ <div class="clip-grid">${videoTiles(videos.slice(0,featuredCount),'shelf')}</div></section>`
 }
 function videoGallery(){
  const tags=Array.from(new Set(videos.map(v=>v.tag)));
@@ -35,10 +42,26 @@ function videoGallery(){
  <div id="posts" aria-live="polite"></div></section>`
 }
 function updateGallery(){
+ // 筛选时先取消上个列表的观察，离开本页时由路由调用同一个清理函数。
+ cleanup();
+ cleanup=()=>{};
  const items=videos.filter(v=>filter==='all'||(filter==='saved'?saved.has(v.id):v.tag===filter));
- $('#posts').innerHTML=items.length?`<div class="clip-grid">${videoTiles(items)}</div>`:
+ $('#posts').innerHTML=items.length?`<div class="clip-grid">${videoTiles(items,'gallery')}</div>`:
  `<div class="empty">${ic('saved',27)}<h3>${filter==='saved'?'还没有收藏视频':'更多视频见 B 站'}</h3>
  ${filter==='saved'?'<p>点击视频下方的书签，留着下次看。</p>':''}</div>`;
+ const pending=$$('#posts img[data-src]');
+ if(!pending.length)return;
+ const observer=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   const image=entry.target;
+   if(!entry.isIntersecting||!image.isConnected)continue;
+   observer.unobserve(image);
+   image.src=image.dataset.src;
+   image.removeAttribute('data-src');
+  }
+ },{rootMargin:'260px 0px'});
+ pending.forEach(img=>observer.observe(img));
+ cleanup=()=>observer.disconnect();
 }
 function watch(v){
  const original='https://www.bilibili.com/video/'+v.bv+'/';
@@ -51,7 +74,7 @@ function watch(v){
  <div><button class="iconbtn" data-act="share-video" aria-label="复制视频链接" title="复制视频链接">${ic('link',19)}</button>${bookmark(v)}</div></div>
  <div class="creator"><a href="${biliSpace}" ${external}>${ic('bilibili',22)} 阿川Next ${ic('out',14)}</a>
  <a class="more" href="#/about">${sections.about} ${ic('arrow',16)}</a></div></div>
- ${others.length?`<h2>${mark}接着看</h2><div class="clip-grid">${videoTiles(others)}</div>`:''}</section>`;
+ ${others.length?`<h2>${mark}接着看</h2><div class="clip-grid">${videoTiles(others,'related')}</div>`:''}</section>`;
 }
 function accountCards(){
  return `<div class="accounts" role="group" aria-label="社交账号">${profiles.map((p,index)=>`<section class="account">

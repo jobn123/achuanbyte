@@ -9,6 +9,8 @@ const profiles=[
   url:'https://github.com/jobn123',qr:'./github-qr.svg',description:'看我写的代码和正在做的小项目。'}
 ];
 // 按发布时间从近到远排列。只选访客可见的投稿，封面保存在 covers/<BV号>.webp。
+const featuredCount=3;
+const coverURL=v=>'./covers/'+v.bv+'.webp';
 const videos=[
  ['BV1ZHmUzTEX4','2026.12.16','01:30','AI 教程','想做副业小工具不会搭？工作台一键做出能跑的页面','豆包工作台'],
  ['BV18mCjz4EtG','2026.12.10','02:17','AI 教程','怕需求总变卦？交给豆包工作台','拆解需求清单'],
@@ -23,3 +25,15 @@ const videos=[
 ].map(([bv,date,duration,tag,title,keywords=''])=>({
  id:'video/'+bv,bv,date,duration,tag,title,type:'videos',intro:'哔哩哔哩 B站 '+bv+' '+keywords
 }));
+
+// 在页面脚本渲染卡片之前发起首排请求。顺序和文件名都跟随投稿列表。
+if(['', '#/', '#/home', '#/videos'].includes(location.hash)){
+ for(const v of videos.slice(0,featuredCount)){
+  const link=document.createElement('link');
+  link.rel='preload';
+  link.as='image';
+  link.href=coverURL(v);
+  link.setAttribute('fetchpriority','high');
+  document.head.append(link);
+ }
+}
