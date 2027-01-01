@@ -2,8 +2,8 @@
 const sections={home:'首页',notes:'想法',videos:'视频',lab:'副业实验',products:'产品',tools:'工具箱',about:'关于我'};
 const products=[
  {title:'拾云',tag:'网盘资源分享',url:'https://pan.achuanbyte.cn/',
-  intro:'搜 AI 教程、电子书和设计素材，按网盘来源筛选。',
-  detail:'想找一套剪辑教程？在拾云搜「剪辑」，再选你常用的夸克、百度或阿里云盘。喜欢的资源还可以收藏，留着下次看。',
+  intro:'查找 AI 教程、电子书和设计素材。',
+  detail:'搜「剪辑」找教程，按夸克网盘、百度网盘等来源筛选。喜欢的资源可以先收藏，下次接着看。',
   icon:'shiyun.svg',scene:'shiyun-sky.svg',
   categories:[['AI 资源',8],['电子书籍',2],['学习资料',3],['设计素材',7]]}
 ];
