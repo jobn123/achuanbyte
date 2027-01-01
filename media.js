@@ -89,7 +89,7 @@ function accountCards(){
     p.code===p.handle?`用${esc(p.app)}扫一扫`:`${esc(p.copyLabel)} ${esc(p.code)}`}</p>
   </div>
   <button class="qr-open" data-qr="${index}" title="放大二维码" aria-label="放大${esc(p.name)}二维码" aria-haspopup="dialog">
-   <img class="${p.icon}" src="${esc(p.qr)}" alt="" width="112" height="112" decoding="async">
+   <img class="${p.icon}" src="${esc(p.preview||p.qr)}" alt="" width="112" height="112" decoding="async">
   </button>
  </div>
  <div class="account-links">
@@ -100,10 +100,17 @@ function accountCards(){
 }
 function showQR(p){
  openDialog(`<div class="qr-panel"><div>${ic(p.icon,25)}<strong>${esc(p.name)}</strong>${closeBtn}</div>
- <img class="${p.icon}" src="${esc(p.qr)}" alt="${esc(p.handle)}的${esc(p.name)}主页二维码" width="288" height="288">
+ <img class="${p.icon}" src="${esc(p.preview||p.qr)}" alt="${esc(p.handle)}的${esc(p.name)}主页二维码" width="288" height="288">
  <h3>${esc(p.handle)}</h3><p>用${esc(p.app)}扫一扫，或保存后从相册识别</p>
  <a class="btn primary" href="${esc(p.qr)}" download="${esc(p.handle)}-${esc(p.name)}.webp">${ic('download',18)}保存二维码</a>
  </div>`,'qr-modal',p.name+'二维码');
+ // 先展示缓存中的预览，原图加载完整后再切换。关闭或切换弹窗时不影响下一张。
+ if(p.preview){
+  const shown=$('.qr-panel img',modal);
+  const full=new Image();
+  full.onload=()=>{if(shown.isConnected)shown.src=p.qr};
+  full.src=p.qr;
+ }
 }
 async function copyValue(value,what){
  try{await navigator.clipboard.writeText(value);notice(what+'已复制')}

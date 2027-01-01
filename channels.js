@@ -3,10 +3,10 @@
 const biliUID='30105207';
 const biliSpace='https://space.bilibili.com/'+biliUID;
 const profiles=[
- {icon:'channels',name:'视频号',app:'微信',handle:'阿川Next',copyLabel:'昵称',code:'阿川Next',qr:'./qr/channels.webp'},
- {icon:'douyin',name:'抖音',app:'抖音',handle:'阿川Next',copyLabel:'抖音号',code:'69579169967',qr:'./qr/douyin.webp'},
+ {icon:'channels',name:'视频号',app:'微信',handle:'阿川Next',copyLabel:'昵称',code:'阿川Next',qr:'./qr/channels.webp',preview:'./qr/channels-small.webp'},
+ {icon:'douyin',name:'抖音',app:'抖音',handle:'阿川Next',copyLabel:'抖音号',code:'69579169967',qr:'./qr/douyin.webp',preview:'./qr/douyin-small.webp'},
  {icon:'xiaohongshu',name:'小红书',app:'小红书',handle:'阿川Next',copyLabel:'小红书号',code:'3684971953',qr:'./qr/xiaohongshu.webp'},
- {icon:'bilibili',name:'哔哩哔哩',app:'哔哩哔哩',handle:'阿川Next',copyLabel:'UID',code:biliUID,qr:'./qr/bilibili.webp',url:biliSpace}
+ {icon:'bilibili',name:'哔哩哔哩',app:'哔哩哔哩',handle:'阿川Next',copyLabel:'UID',code:biliUID,qr:'./qr/bilibili.webp',preview:'./qr/bilibili-small.webp',url:biliSpace}
 ];
 // 按发布时间从近到远排列。只选访客可见的投稿，封面保存在 covers/<BV号>.webp。
 const featuredCount=3;
