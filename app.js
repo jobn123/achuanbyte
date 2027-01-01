@@ -188,7 +188,7 @@ function render(){
  else if(id==='products'){main.innerHTML=productGallery()}
  else if(id==='videos'){main.innerHTML=videoGallery();renderList()}
  else{
-  main.innerHTML=buildHero(id)+(id==='home'?productSpotlight()+videoShelf():'')+archive(id);
+  main.innerHTML=buildHero(id)+(id==='home'?videoShelf():'')+archive(id);
   renderList();mountSky();if(id==='tools')mountMini();if(id==='lab')mountCalc();
  }
  if(e&&backPath&&(e.type!=='videos'||['home','videos'].includes(backPath))){let a=$('[data-back]');if(a){a.href=pathFor(backPath);a.innerHTML=ic('back',18)+sections[backPath]}}

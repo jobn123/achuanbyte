@@ -23,18 +23,6 @@ function productLogo(p){
 function productLink(p){
  return `<a class="btn visit-product" href="${esc(p.url)}" ${external}>打开${esc(p.title)} ${ic('out',16)}</a>`;
 }
-function productSpotlight(){
- const p=products[0];
- if(!p)return '';
- return `<section class="wrap spotlight" aria-label="产品展示">
-  <a class="spotlight-info" href="#/products">
-   ${productLogo(p)}
-   <div><h2>${esc(p.title)}<span>${esc(p.tag)}</span></h2><p>${esc(p.intro)}</p></div>
-   <span class="more">产品详情 ${ic('arrow',17)}</span>
-  </a>
-  ${productLink(p)}
- </section>`;
-}
 function productPreview(p){
  const browse=esc(new URL('browse',p.url).href);
  return `<div class="product-preview">

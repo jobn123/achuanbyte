@@ -1,20 +1,11 @@
 /* 视频、产品与社交页共用站内的色板和排版 */
 nav{gap:clamp(18px,2.35vw,36px)}
-/* 首页产品入口 */
-.spotlight,.spotlight-info,.product-name,.product-actions,.product-address,.product-window form,.product-window button,.product-categories{display:flex;align-items:center}
-.spotlight{gap:clamp(16px,2.5vw,38px);border:1px solid #263441;background:radial-gradient(ellipse 210px 135px at 3% 0,#12345a77,transparent),linear-gradient(110deg,#0e1824,#101215 64%);border-radius:14px;padding:21px clamp(18px,2.2vw,32px);margin-bottom:36px}
-.spotlight-info{flex:1;gap:20px;min-width:0}
-.product-logo{flex:none;width:56px;height:56px;filter:drop-shadow(0 4px 14px #208eff2b);transition:transform .25s}
-.spotlight-info:hover .product-logo,.product-name:hover .product-logo{transform:translateY(-3px) rotate(-5deg)}
-.spotlight-info h2{font-size:1.3rem;line-height:1.4;gap:14px}
-.spotlight-info h2 span{color:#c9d4df;font-size:.96rem;font-weight:500;line-height:1;letter-spacing:0;padding-left:14px;border-left:1px solid #465464}
-.spotlight-info p{color:#aab5c2;font-size:.94rem;margin-top:5px}
-.spotlight-info .more{margin-left:auto}
-.spotlight-info:hover .more{color:var(--lime)}
-.spotlight .visit-product{color:var(--lime);background:#bbff4009;border-color:#bfff4a45;font-size:.94rem;padding-inline:17px;min-height:44px;white-space:nowrap}
-.spotlight .visit-product:hover,.product-actions .visit-product{background:var(--lime);color:#121709;border-color:var(--lime)}
-.product-actions .visit-product:hover{background:#d1ff7a;border-color:#d1ff7a}
 /* 产品展示 */
+.product-name,.product-actions,.product-address,.product-window form,.product-window button,.product-categories{display:flex;align-items:center}
+.product-logo{flex:none;width:56px;height:56px;filter:drop-shadow(0 4px 14px #208eff2b);transition:transform .25s}
+.product-name:hover .product-logo{transform:translateY(-3px) rotate(-5deg)}
+.product-actions .visit-product{background:var(--lime);color:#121709;border-color:var(--lime)}
+.product-actions .visit-product:hover{background:#d1ff7a;border-color:#d1ff7a}
 .product-gallery{min-height:calc(100svh - 180px)}
 .showcase{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);align-items:center;gap:clamp(30px,5vw,76px);margin-top:32px;padding:clamp(28px,4.4vw,62px);border:1px solid #28333f;border-radius:20px;background:radial-gradient(ellipse 62% 120% at 90% 0%,#1335628c,transparent),linear-gradient(114deg,#13181e,#0d1219);overflow:hidden}
 .product-name h2{margin:0}
@@ -48,20 +39,9 @@ nav{gap:clamp(18px,2.35vw,36px)}
  .product-window button{padding-inline:11px}
  .product-categories{margin:8px 2% 11px;gap:12px}
  .product-categories a{font-size:.81rem}
- .spotlight-info{gap:12px}
- .spotlight-info p{font-size:.88rem}
- .spotlight-info .more{font-size:.86rem}
 }
 @media(max-width:760px){
  .about-head p a{white-space:nowrap}
- .spotlight{padding:16px 18px;margin-bottom:24px;gap:12px}
- .spotlight-info{gap:12px;position:relative}
- .spotlight .product-logo{width:44px;height:44px}
- .spotlight-info h2{gap:10px;font-size:1.15rem}
- .spotlight-info h2 span{font-size:.87rem;padding-left:10px}
- .spotlight-info p{font-size:.88rem}
- .spotlight-info .more{display:none}
- .spotlight .visit-product{font-size:.88rem;padding-inline:13px;gap:6px}
  .showcase{margin-top:22px;grid-template-columns:100%;gap:26px;padding:clamp(17px,5vw,32px);border-radius:16px}
  .product-type{font-size:1.07rem;margin-top:14px}
  .product-detail{font-size:.96rem;margin-top:8px;line-height:1.85}
@@ -74,17 +54,6 @@ nav{gap:clamp(18px,2.35vw,36px)}
  .product-categories a{font-size:.83rem}
  .product-window form{gap:7px;margin-inline:4%;padding-left:10px}
  .product-window button{padding-inline:12px}
-}
-@media(max-width:600px){
- .spotlight{position:relative;display:block;padding:14px 16px 13px}
- .spotlight-info{display:grid;grid-template-columns:42px 1fr;row-gap:7px;column-gap:10px;position:static}
- .spotlight-info>div{display:contents}
- .spotlight-info p{grid-column:span 2;margin:0;line-height:1.7}
- .spotlight-info h2{display:block;line-height:1.25}
- .spotlight-info h2 span{display:block;padding:0;margin-top:4px;border:0;font-size:.8rem}
- .spotlight .visit-product{position:absolute;top:14px;right:14px;min-height:42px}
- .spotlight-info .more{display:flex;grid-column:span 2;margin:0;color:#92cfff;min-height:32px;font-size:.87rem;width:max-content}
- .spotlight-info .more:after{content:'';position:absolute;inset:0}
 }
 @media(max-width:400px){
  .showcase{padding:16px;gap:22px}
