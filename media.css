@@ -1,16 +1,16 @@
 /* 视频与社交页共用站内的色板和排版 */
 nav{gap:clamp(18px,2.35vw,36px)}
-.foot-follow{color:#c2c5c8}
-.more,.gallery-head,.watch-details,.watch-details>div,.creator,.creator a,.account-links,.account-top,.follow-head,.next-links,.qr-panel>div,.copy-panel>div{display:flex;align-items:center}
+.foot-about{color:#c2c5c8}
+.more,.gallery-head,.watch-details,.watch-details>div,.creator,.creator a,.account-links,.account-top,.about-head,.qr-panel>div,.copy-panel>div{display:flex;align-items:center}
 .more,.creator a{gap:8px;font-size:.95rem;color:#c4c7cc;min-height:40px;white-space:nowrap}
-.more:hover,.foot-follow:hover,.creator a:hover{color:var(--lime)}
+.more:hover,.foot-about:hover,.creator a:hover{color:var(--lime)}
 .more svg:last-child{transition:transform .2s}
 .more:hover svg:last-child{transform:translateX(3px)}
 .shelf{border-top:1px solid var(--line);padding:36px 0 40px}
 .shelf .list-bar{margin-bottom:24px}
-.gallery,.watch,.follow-page{min-height:calc(100svh - 170px);padding-block:56px 80px}
-.gallery-head,.watch-details,.creator,.next-links,.follow-head{justify-content:space-between;gap:20px}
-.gallery h1,.follow-page h1{font-size:clamp(2.25rem,3.5vw,3.2rem)}
+.gallery,.watch,.about-page{min-height:calc(100svh - 170px);padding-block:56px 80px}
+.gallery-head,.watch-details,.creator,.about-head{justify-content:space-between;gap:20px}
+.gallery h1,.about-page h1{font-size:clamp(2.25rem,3.5vw,3.2rem)}
 .cursor{display:inline-block;height:.76em;width:.23em;background:var(--lime);margin-left:.2em;vertical-align:-.015em}
 .video-filters{margin:30px 0 26px;gap:8px}
 .video-filters button[data-filter=saved]{margin-left:auto}
@@ -45,8 +45,8 @@ nav{gap:clamp(18px,2.35vw,36px)}
 .creator a:first-child svg:first-child{color:#66ccf0}
 .creator a:last-child{color:var(--lime)}
 .watch h2{margin-bottom:22px}
-.follow-head{margin-bottom:38px;min-height:144px}
-.follow-head p{margin-top:14px;color:var(--low);font-size:1.08rem}
+.about-head{margin-bottom:38px;min-height:144px}
+.about-head p{margin-top:14px;color:#c2c6cb;line-height:1.9;font-size:1.08rem}
 .signal{display:flex;align-items:center;justify-content:center;gap:18px;width:35%;height:148px;position:relative;background:radial-gradient(ellipse at center,#b7ff3b11,transparent 69%)}
 .signal:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#baff4540 1px,transparent 1.5px) center/15px 15px;mask-image:radial-gradient(ellipse,black,transparent 72%)}
 .signal img{position:relative;filter:drop-shadow(0 0 12px #baff4429)}
@@ -66,7 +66,9 @@ nav{gap:clamp(18px,2.35vw,36px)}
 .account-links{border-top:1px solid #ffffff14;padding-top:21px;gap:clamp(12px,1.65vw,24px);flex-wrap:wrap}
 .account-links .btn{min-height:42px;font-size:.94rem;padding-inline:16px}
 .account-links .more{font-size:.89rem;gap:6px}
-.next-links{border-top:1px solid var(--line);margin-top:50px;padding-top:22px}
+.about-page{padding-bottom:0}
+.about-page .bio{margin-top:50px}
+.about-page .bio a:hover{text-decoration:underline;text-underline-offset:.22em}
 .qr-modal{width:min(352px,92vw)}
 .qr-panel,.copy-panel{padding:18px 24px 25px;text-align:center}
 .qr-panel>div{gap:11px}
@@ -97,11 +99,11 @@ nav{gap:clamp(18px,2.35vw,36px)}
 @media(max-width:760px){
  .accounts{grid-template-columns:1fr;gap:16px}
  .account-links .btn{width:max-content}
- .follow-head{margin-bottom:24px;min-height:auto}
+ .about-head{margin-bottom:24px;min-height:auto}
  .signal{display:none}
- .follow-head p{font-size:.95rem;line-height:1.75}
- .gallery,.follow-page{padding:32px 0 50px}
- .gallery h1,.follow-page h1{font-size:clamp(1.64rem,6.8vw,2.32rem)}
+ .about-head p{font-size:.95rem;line-height:1.75}
+ .gallery,.about-page{padding:32px 0 50px}
+ .gallery h1,.about-page h1{font-size:clamp(1.64rem,6.8vw,2.32rem)}
  .gallery-head{gap:8px}
  .gallery-head .more{gap:5px;font-size:.86rem}
  .video-filters{margin:20px 0;gap:4px}
@@ -119,7 +121,8 @@ nav{gap:clamp(18px,2.35vw,36px)}
  .foot{gap:16px;font-size:.82rem}
  .foot .small{font-size:.82rem}
  .foot span,.foot .small{gap:5px}
- .next-links{margin-top:28px;padding-top:14px}
+ .about-page{padding-bottom:0}
+ .about-page .bio{margin-top:28px}
 }
 @media(max-width:680px){
  .shelf .clip-grid,.watch .clip-grid{grid-template-columns:1fr;gap:16px}

@@ -48,7 +48,7 @@ const pathFor=id=>id==='home'?'#/':'#/'+id;
 const nav=Object.entries(sections).map(([id,name])=>`<a href="${pathFor(id)}" data-nav="${id}">${name}</a>`).join('');
 $('header').innerHTML=`<div class="wrap bar">${brand}<nav aria-label="主导航" id="nav">${nav}</nav>
 <div class="actions"><button data-act="search" class="search" aria-label="全站搜索">${ic('search',18)}<span>搜索</span><kbd>${shortcut}</kbd></button><button class="iconbtn game-link" data-act="game" aria-label="玩个小游戏" title="玩个小游戏">${ic('joystick',24)}</button><button class="iconbtn menu-link" data-act="menu" aria-controls="nav" aria-label="导航" aria-expanded="false">${ic('menu',24)}</button></div></div>`;
-$('footer').innerHTML=`<div class="wrap foot"><span><img alt="" width="23" height="20" src="./alien.svg"> © 2027 阿川NEXT</span><span>写代码，也写生活。</span><a href="#/follow" class="foot-follow">关注我</a><button class="small" data-act="top">回到顶部 ${ic('top',17)}</button></div>`;
+$('footer').innerHTML=`<div class="wrap foot"><span><img alt="" width="23" height="20" src="./alien.svg"> © 2027 阿川NEXT</span><span>写代码，也写生活。</span><a href="#/about" class="foot-about">${sections.about}</a><button class="small" data-act="top">回到顶部 ${ic('top',17)}</button></div>`;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 // 保留原始存储键，以便在同一来源继续使用已存的收藏、稿件和游戏纪录。
 const storage={
@@ -136,14 +136,37 @@ function article(e){
  <article><div class="where">${ic(e.type)} ${e.status||e.tag} <span class="slash">/</span><time>${e.date}</time></div>
  <h1>${e.title}</h1>${e.body.map(s=>s.startsWith('##')?`<h2>${s.slice(2)}</h2>`:s[0]==='>'?`<blockquote>${s.slice(1)}</blockquote>`:`<p>${s}</p>`).join('')}</article>${related(e)}</section>`
 }
+const aboutSearch={
+ id:'about',type:'about',title:sections.about,
+ intro:'关于本站 关注我 社交账号 二维码 扫码 使用说明 B站 bilibili '+profiles.map(p=>[p.name,p.handle,p.code].join(' ')).join(' ')
+};
 function about(){
- return `<section class="hero"><div class="wrap hero-inner"><div class="intro">${locationTime}<h1 class="hello">关于<span class="handle">${wordmark()}<i></i></span></h1><p>写随笔，录教程，把想法做成小工具。<br>也在 B 站和 GitHub 分享新作品。</p><div class="buttons"><a class="btn primary" href="#/follow">${ic('follow')}关注我</a><a class="btn" href="#/videos">${ic('videos')}看视频</a></div></div>${sky}</div></section>
- <section class="wrap bio"><h2>${mark}从哪开始</h2><div><p>有灵感，先读一篇<a href="#/notes">随笔</a>。打算做一条视频，可以去<a href="#/lab">副业实验</a>分配时间，再用<a href="#/duration">口播时长估算</a>试试稿子有多长。</p><p>想歇一会儿，摸摸屋顶上的小猫，或者点开右上角的手柄，接住几颗星星。</p></div>
- <h2>${mark}使用说明</h2><div class="history"><p><b>快速搜索</b>用 Command + K 或 Ctrl + K 打开搜索框。输入关键词，可以找到工具、视频、社交账号和文章正文。</p><p><b>本机保存</b>收藏、稿子和游戏最高分保存在当前浏览器里，不会自动同步。清理浏览器数据前，请另存重要稿件。</p><p><b>图片处理</b>照片在浏览器内裁切和导出，不会上传到服务器。</p></div></section>`
+ return `<section class="wrap about-page">
+ <div class="about-head">
+  <div><h1>${sections.about}<span class="cursor"></span></h1>
+  <p>你好，我是阿川。平时写代码，也录 AI 教程。<br>这里有我的随笔、副业实验，还有我自己做的小工具。</p></div>
+  <div class="signal" aria-hidden="true"><i></i><img src="./alien.svg" alt="" width="65" height="55"><i></i></div>
+ </div>
+ ${accountCards()}
+ <div class="bio">
+  <h2>${mark}从哪开始</h2>
+  <div>
+   <p>想看看我最近在做什么，可以读篇<a href="#/notes">随笔</a>，或是看一期<a href="#/videos">视频</a>。如果你也想录口播，可以先看看<a href="#/lab">副业实验</a>里的时间安排，再去<a href="#/tools">工具箱</a>估算稿子时长、打开提词器。</p>
+   <p>想歇一会儿，回<a href="#/">首页</a>摸摸屋顶上的小猫，或者点开右上角的手柄，接住几颗星星。</p>
+  </div>
+  <h2>${mark}使用说明</h2>
+  <div>
+   <p><b>快速搜索</b>点右上角的放大镜，或按 Command + K / Ctrl + K，就能搜索文章、工具、视频和社交账号。</p>
+   <p><b>本机保存</b>收藏、稿子和游戏最高分保存在当前浏览器里，不会自动同步。清理浏览器数据前，请另存重要稿件。</p>
+   <p><b>图片处理</b>照片在浏览器内裁切和导出，不会上传到服务器。</p>
+  </div>
+ </div></section>`
 }
 let lastPath='',pos={},backPath=null;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
 function render(){
+ // 旧收藏和分享链接直接定位到合并后的页面，不增加返回记录。
+ if(location.hash==='#/follow')history.replaceState(history.state,'','#/about');
  const id=location.hash.slice(2)||'home';
  if(!Object.hasOwn(mapID,id)&&!Object.hasOwn(sections,id)){location.replace('#/');return}
  if(modal.open)hideDialog();toggleMenu(false);
@@ -161,9 +184,8 @@ function render(){
   main.innerHTML=e.type==='videos'?watch(e):e.type==='tools'?toolPage(e):article(e);
   if(e.type==='tools')mountTool(e);
   else if(e.type!=='videos'){let progress=$('.read-progress');const move=()=>progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,$('article').getBoundingClientRect().height-200))+')';window.addEventListener('scroll',move);cleanup=()=>window.removeEventListener('scroll',move)}
- }else if(id==='about'){main.innerHTML=about();mountSky()}
+ }else if(id==='about'){main.innerHTML=about()}
  else if(id==='videos'){main.innerHTML=videoGallery();renderList()}
- else if(id==='follow'){main.innerHTML=followPage()}
  else{
   main.innerHTML=buildHero(id)+(id==='home'?videoShelf():'')+archive(id);
   renderList();mountSky();if(id==='tools')mountMini();if(id==='lab')mountCalc();
@@ -222,8 +244,9 @@ function openSearch(){
  }
  function find(){
   const q=input.value.toLowerCase().trim().split(/\s+/);
-  const results=[...catalog,followSearch].filter(e=>q.every(w=>[e.title,e.tag,e.tag?.replaceAll(' ',''),sections[e.type],e.intro,...(e.body||[])].join(' ').toLowerCase().includes(w)));
-  $('#hits').innerHTML=results.map(e=>`<a href="#/${e.id}">${ic(e.type)}<span>${esc(e.title)}</span><small>${sections[e.type]}</small></a>`).join('')||'<div class="empty">没有匹配的内容，换个词试试。</div>';
+  const candidates=q[0]?[aboutSearch,...catalog]:[...catalog,aboutSearch];
+  const results=candidates.filter(e=>q.every(w=>[e.title,e.tag,e.tag?.replaceAll(' ',''),sections[e.type],e.intro,...(e.body||[])].join(' ').toLowerCase().includes(w)));
+  $('#hits').innerHTML=results.map(e=>`<a href="#/${e.id}">${ic(e.type)}<span>${esc(e.title)}</span><small>${e.type==='about'?'个人介绍与账号':sections[e.type]}</small></a>`).join('')||'<div class="empty">没有匹配的内容，换个词试试。</div>';
   links=$$('#hits a');select(0)
  }
  input.oninput=find;input.onkeydown=ev=>{if(ev.isComposing)return;if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ev.preventDefault();select(index+(ev.key==='ArrowUp'?-1:1))}if(ev.key==='Enter')links[index]?.click()};

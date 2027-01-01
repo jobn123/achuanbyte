@@ -1,6 +1,6 @@
 # 阿川NEXT
 
-[首页](https://achuanbyte.cn/) · [我的视频](https://achuanbyte.cn/#/videos) · [关注我](https://achuanbyte.cn/#/follow)
+[首页](https://achuanbyte.cn/) · [我的视频](https://achuanbyte.cn/#/videos) · [关于我](https://achuanbyte.cn/#/about)
 
 站点由 GitHub Pages 直接发布。文章与工具介绍在 [data.js](data.js)，视频和公开账号在 [channels.js](channels.js)。
 
@@ -14,4 +14,4 @@
 
 ## 更新社交账号
 
-在 `profiles` 中增加账号，填写平台名称、昵称、复制用的账号、简介及已核实的主页链接或二维码路径。更换账号时，记得同步更新二维码。
+「关于我」页面和站内搜索共用 `channels.js` 中的 `profiles`。在这里增加账号，填写平台名称、昵称、复制用的账号、简介及已核实的主页链接或二维码路径。更换账号时，记得同步更新二维码。
