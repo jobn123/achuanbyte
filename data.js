@@ -1,5 +1,12 @@
-// 公开版只收录想法、可复现的小实验与工具说明。
-const sections={home:'首页',notes:'想法',videos:'视频',lab:'副业实验',tools:'工具箱',about:'关于我'};
+// 公开站点的导航、产品和内容。
+const sections={home:'首页',notes:'想法',videos:'视频',lab:'副业实验',products:'产品',tools:'工具箱',about:'关于我'};
+const products=[
+ {title:'拾云',tag:'网盘资源分享',url:'https://pan.achuanbyte.cn/',
+  intro:'搜 AI 教程、电子书和设计素材，按网盘来源筛选。',
+  detail:'想找一套剪辑教程？在拾云搜「剪辑」，再选你常用的夸克、百度或阿里云盘。喜欢的资源还可以收藏，留着下次看。',
+  icon:'shiyun.svg',scene:'shiyun-sky.svg',
+  categories:[['AI 资源',8],['电子书籍',2],['学习资料',3],['设计素材',7]]}
+];
 const entries=[
  {id:'quiet',type:'notes',date:'2027.01.01',title:'好用的小工具，为什么都很安静？',tag:'设计',next:'prompter',
   intro:'用完就能关掉的工具，下次反而更容易被想起。',

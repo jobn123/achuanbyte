@@ -1,5 +1,6 @@
 'use strict';
 Object.assign(icons,{
+ products:'<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10M7.5 4.5l9 5"/>',
  videos:'<rect x="2" y="4" width="20" height="16" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/>',
  arrow:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
  out:'<path d="M5 19 19 5M6 5h13v13"/>',
@@ -11,6 +12,61 @@ Object.assign(icons,{
  xiaohongshu:'<text x="12" y="15" fill="currentColor" stroke="none" text-anchor="middle" font-size="8" font-weight="900" letter-spacing="-.4">小红书</text>'
 });
 const external='target="_blank" rel="noopener noreferrer"';
+// 产品简介、直达链接和全站搜索共用同一份产品资料。
+const productSearch=products.map(p=>({
+ id:'products',type:'products',title:p.title+' · '+p.tag,tag:p.tag,
+ intro:['产品展示',p.intro,p.detail,p.url,...p.categories.map(([label])=>label)].join(' ')
+}));
+function productLogo(p){
+ return `<img class="product-logo" src="./${esc(p.icon)}" width="56" height="56" alt="">`;
+}
+function productLink(p){
+ return `<a class="btn visit-product" href="${esc(p.url)}" ${external}>打开${esc(p.title)} ${ic('out',16)}</a>`;
+}
+function productSpotlight(){
+ const p=products[0];
+ if(!p)return '';
+ return `<section class="wrap spotlight" aria-label="产品展示">
+  <a class="spotlight-info" href="#/products">
+   ${productLogo(p)}
+   <div><h2>${esc(p.title)}<span>${esc(p.tag)}</span></h2><p>${esc(p.intro)}</p></div>
+   <span class="more">产品详情 ${ic('arrow',17)}</span>
+  </a>
+  ${productLink(p)}
+ </section>`;
+}
+function productPreview(p){
+ const browse=esc(new URL('browse',p.url).href);
+ return `<div class="product-preview">
+  <div class="product-address"><i aria-hidden="true"></i>${esc(new URL(p.url).hostname)}</div>
+  <div class="product-window">
+   <img class="product-sky" src="./${esc(p.scene)}" width="520" height="170" alt="">
+   <form action="${browse}" method="get" ${external} role="search" aria-label="在${esc(p.title)}搜索资源">
+    ${ic('search',19)}
+    <input type="search" name="q" required maxlength="100" autocomplete="off" placeholder="在${esc(p.title)}搜资源" aria-label="资源关键词">
+    <button type="submit">搜索 ${ic('out',14)}</button>
+   </form>
+   <div class="product-categories">${p.categories.map(([label,id])=>`<a href="${browse}?category=${encodeURIComponent(id)}" ${external}>${esc(label)}</a>`).join('')}</div>
+  </div>
+ </div>`;
+}
+function productGallery(){
+ return `<section class="wrap gallery product-gallery">
+  <h1>产品展示<span class="cursor"></span></h1>
+  ${products.map((p,i)=>`<article class="showcase">
+   <div class="product-info">
+    <div class="product-name">${productLogo(p)}<h2>${esc(p.title)}</h2></div>
+    <p class="product-type">${esc(p.tag)}</p>
+    <p class="product-detail">${esc(p.detail)}</p>
+    <div class="product-actions">
+     ${productLink(p)}
+     <button class="more" data-copy-product="${i}" aria-label="复制${esc(p.title)}链接">${ic('copy',16)}复制链接</button>
+    </div>
+   </div>
+   ${productPreview(p)}
+  </article>`).join('')}
+ </section>`;
+}
 function coverImage(v,index,kind){
  const priority=kind!=='related'&&index<featuredCount;
  const waitForScroll=kind==='gallery'&&!priority&&'IntersectionObserver' in window;
@@ -118,6 +174,7 @@ async function copyValue(value,what){
 }
 document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-copy-product'))copyValue(products[b.dataset.copyProduct].url,'链接');
  if(b.hasAttribute('data-qr'))showQR(profiles[b.dataset.qr]);
  if(b.hasAttribute('data-copy-profile')){
   const p=profiles[b.dataset.copyProfile];copyValue(p.code,p.copyLabel);

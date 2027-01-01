@@ -144,7 +144,7 @@ function about(){
  return `<section class="wrap about-page">
  <div class="about-head">
   <div><h1>${sections.about}<span class="cursor"></span></h1>
-  <p>你好，我是阿川。平时写代码，也录 AI 教程。<br>这里有我的${sections.notes}、副业实验和自己做的小工具。</p></div>
+  <p>你好，我是阿川。平时写代码，也录 AI 教程。<br>这里有我的${sections.notes}、副业实验，还有我参与开发的<a href="#/products">产品</a>和小工具。</p></div>
   <div class="signal" aria-hidden="true"><i></i><img src="./alien.svg" alt="" width="65" height="55"><i></i></div>
  </div>
  ${accountCards()}
@@ -156,7 +156,7 @@ function about(){
   </div>
   <h2>${mark}使用说明</h2>
   <div>
-   <p><b>快速搜索</b>点右上角的放大镜，或按 Command + K / Ctrl + K，就能搜索文章、工具、视频和社交账号。</p>
+   <p><b>快速搜索</b>点右上角的放大镜，或按 Command + K / Ctrl + K，就能搜索文章、产品、工具、视频和社交账号。</p>
    <p><b>本机保存</b>收藏、稿子和游戏最高分保存在当前浏览器里，不会自动同步。清理浏览器数据前，请另存重要稿件。</p>
    <p><b>图片处理</b>照片在浏览器内裁切和导出，不会上传到服务器。</p>
   </div>
@@ -185,9 +185,10 @@ function render(){
   if(e.type==='tools')mountTool(e);
   else if(e.type!=='videos'){let progress=$('.read-progress');const move=()=>progress.style.transform='scaleX('+Math.min(1,scrollY/Math.max(1,$('article').getBoundingClientRect().height-200))+')';window.addEventListener('scroll',move);cleanup=()=>window.removeEventListener('scroll',move)}
  }else if(id==='about'){main.innerHTML=about()}
+ else if(id==='products'){main.innerHTML=productGallery()}
  else if(id==='videos'){main.innerHTML=videoGallery();renderList()}
  else{
-  main.innerHTML=buildHero(id)+(id==='home'?videoShelf():'')+archive(id);
+  main.innerHTML=buildHero(id)+(id==='home'?productSpotlight()+videoShelf():'')+archive(id);
   renderList();mountSky();if(id==='tools')mountMini();if(id==='lab')mountCalc();
  }
  if(e&&backPath&&(e.type!=='videos'||['home','videos'].includes(backPath))){let a=$('[data-back]');if(a){a.href=pathFor(backPath);a.innerHTML=ic('back',18)+sections[backPath]}}
@@ -235,7 +236,7 @@ modal.addEventListener('cancel',e=>{e.preventDefault();hideDialog()});
 modal.addEventListener('click',e=>{if(e.target===modal&&!(e.clientX>modal.getBoundingClientRect().left&&e.clientX<modal.getBoundingClientRect().right&&e.clientY>modal.getBoundingClientRect().top&&e.clientY<modal.getBoundingClientRect().bottom))hideDialog()});
 const closeBtn=`<button class="iconbtn" data-act="close" aria-label="关闭">${ic('close')}</button>`;
 function openSearch(){
- openDialog(`<div class="query">${ic('search',23)}<input id="query" placeholder="搜索视频、${sections.notes}、实验和工具…" aria-label="搜索关键词" autocomplete="off" autofocus>${closeBtn}</div><div id="hits"></div><div class="tips">上下键选择　 Enter 打开　 Esc 关闭</div>`,'palette','全站搜索');
+ openDialog(`<div class="query">${ic('search',23)}<input id="query" placeholder="搜索视频、${sections.notes}、实验、产品和工具…" aria-label="搜索关键词" autocomplete="off" autofocus>${closeBtn}</div><div id="hits"></div><div class="tips">上下键选择　 Enter 打开　 Esc 关闭</div>`,'palette','全站搜索');
  const input=$('#query');let index=0, links=[];
  function select(i){
   if(!links.length)return;
@@ -244,7 +245,7 @@ function openSearch(){
  }
  function find(){
   const q=input.value.toLowerCase().trim().split(/\s+/);
-  const candidates=q[0]?[aboutSearch,...catalog]:[...catalog,aboutSearch];
+  const candidates=q[0]?[...productSearch,aboutSearch,...catalog]:[...catalog,...productSearch,aboutSearch];
   const results=candidates.filter(e=>q.every(w=>[e.title,e.tag,e.tag?.replaceAll(' ',''),sections[e.type],e.intro,...(e.body||[])].join(' ').toLowerCase().includes(w)));
   $('#hits').innerHTML=results.map(e=>`<a href="#/${e.id}">${ic(e.type)}<span>${esc(e.title)}</span><small>${e.type==='about'?'个人介绍与账号':sections[e.type]}</small></a>`).join('')||'<div class="empty">没有匹配的内容，换个词试试。</div>';
   links=$$('#hits a');select(0)
