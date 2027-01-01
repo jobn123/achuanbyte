@@ -138,7 +138,7 @@ function article(e){
 }
 const aboutSearch={
  id:'about',type:'about',title:sections.about,
- intro:'关于本站 关注我 社交账号 二维码 扫码 使用说明 B站 bilibili '+profiles.map(p=>[p.name,p.handle,p.code].join(' ')).join(' ')
+ intro:'关于本站 关注我 社交账号 二维码 扫码 使用说明 B站 微信视频号 '+profiles.map(p=>[p.name,p.handle,p.copyLabel,p.code,p.app,p.icon].join(' ')).join(' ')
 };
 function about(){
  return `<section class="wrap about-page">

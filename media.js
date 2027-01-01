@@ -6,7 +6,9 @@ Object.assign(icons,{
  copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/>',
  qr:'<path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zM14 14h3v3h4m-7 3v1m7 0h-2m2-7h-.1"/>',
  bilibili:'<rect x="2" y="6" width="20" height="15" rx="4" stroke-width="2.3"/><path d="m7 2 4 4m6-4-4 4M8 12v3m8-3v3" stroke-width="2.5"/>',
- github:'<path d="M9 22v-4c-4 1-4-2-6-2m12 6v-3c0-1-.3-2-1-2.5 3.5-.6 6-2 6-6 0-1.5-.5-2.6-1.5-3.6.3-1.4.4-2.5 0-3.9-1.6 0-3.4 1.1-4.2 1.6a12 12 0 0 0-4.6 0C8.9 4.1 7.1 3 5.5 3c-.4 1.4-.3 2.5 0 3.9C4.5 7.9 4 9 4 10.5c0 4 2.5 5.4 6 6-.7.5-1 1.5-1 2.5"/>'
+ channels:'<path stroke-width="2.1" d="M12 12C8.8 6 7.1 3.3 5.1 3.3c-5.4 0-1.8 17.4 1.5 17.4 1.9 0 3.4-5.1 5.4-8.7S16.9 3.3 18.9 3.3c5.4 0 1.8 17.4-1.5 17.4-1.9 0-3.4-5.1-5.4-8.7Z"/>',
+ douyin:'<path fill="currentColor" stroke="none" d="M13 2h3.5c.3 3 1.9 4.9 5.1 5.1v3.6a9.7 9.7 0 0 1-5.1-1.6v6.5A6.6 6.6 0 1 1 11 9.1v3.8a2.96 2.96 0 1 0 2 2.8Z"/>',
+ xiaohongshu:'<text x="12" y="15" fill="currentColor" stroke="none" text-anchor="middle" font-size="8" font-weight="900" letter-spacing="-.4">小红书</text>'
 });
 const external='target="_blank" rel="noopener noreferrer"';
 function coverImage(v,index,kind){
@@ -78,19 +80,30 @@ function watch(v){
 }
 function accountCards(){
  return `<div class="accounts" role="group" aria-label="社交账号">${profiles.map((p,index)=>`<section class="account">
- <div class="account-top"><div class="account-icon ${p.icon}">${ic(p.icon,28)}</div>
- <div><h2>${esc(p.name)}</h2><span>${esc(p.handle)}</span></div>
- ${p.qr?`<button class="qr-open" data-qr="${index}" title="放大二维码" aria-label="放大${esc(p.name)}二维码"><img src="${esc(p.qr)}" alt="" width="86" height="86"></button>`:''}</div>
- <p>${esc(p.description)}</p>
- <div class="account-links">${p.url?`<a class="btn primary" href="${esc(p.url)}" ${external}>打开主页 ${ic('out',16)}</a>`:''}
- ${p.qr?`<button class="more" data-qr="${index}">${ic('qr',17)}扫码关注</button>`:''}
- <button class="more" data-copy-profile="${index}" title="${esc(p.detail)}">${ic('copy',16)}复制${p.icon==='bilibili'?' UID':'账号'}</button></div>
+ <div class="account-top">
+  <div class="account-info">
+   <div class="account-brand"><div class="account-icon ${p.icon}">${ic(p.icon,28)}</div>
+    <div><h2>${esc(p.name)}</h2><span>${esc(p.handle)}</span></div>
+   </div>
+   <p>${p.url?`<a href="${esc(p.url)}" ${external} aria-label="打开${esc(p.name)}主页">${esc(p.copyLabel)} ${esc(p.code)} ${ic('out',15)}</a>`:
+    p.code===p.handle?`用${esc(p.app)}扫一扫`:`${esc(p.copyLabel)} ${esc(p.code)}`}</p>
+  </div>
+  <button class="qr-open" data-qr="${index}" title="放大二维码" aria-label="放大${esc(p.name)}二维码" aria-haspopup="dialog">
+   <img class="${p.icon}" src="${esc(p.qr)}" alt="" width="112" height="112" decoding="async">
+  </button>
+ </div>
+ <div class="account-links">
+  <button class="more scan" data-qr="${index}" aria-label="扫码关注${esc(p.name)}" aria-haspopup="dialog">${ic('qr',18)}扫码关注</button>
+  <button class="more" data-copy-profile="${index}" title="${esc(p.code)}">${ic('copy',16)}复制${p.copyLabel==='UID'?' UID':esc(p.copyLabel)}</button>
+ </div>
  </section>`).join('')}</div>`;
 }
 function showQR(p){
- openDialog(`<div class="qr-panel"><div>${ic(p.icon,23)}<strong>${esc(p.name)}</strong>${closeBtn}</div>
- <img src="${esc(p.qr)}" alt="${esc(p.name)}主页二维码" width="256" height="256">
- <h3>${esc(p.handle)}</h3><p>${p.icon==='bilibili'?esc(p.detail)+' · ':''}用手机扫码打开主页</p></div>`,'qr-modal',p.name+'二维码');
+ openDialog(`<div class="qr-panel"><div>${ic(p.icon,25)}<strong>${esc(p.name)}</strong>${closeBtn}</div>
+ <img class="${p.icon}" src="${esc(p.qr)}" alt="${esc(p.handle)}的${esc(p.name)}主页二维码" width="288" height="288">
+ <h3>${esc(p.handle)}</h3><p>用${esc(p.app)}扫一扫，或保存后从相册识别</p>
+ <a class="btn primary" href="${esc(p.qr)}" download="${esc(p.handle)}-${esc(p.name)}.webp">${ic('download',18)}保存二维码</a>
+ </div>`,'qr-modal',p.name+'二维码');
 }
 async function copyValue(value,what){
  try{await navigator.clipboard.writeText(value);notice(what+'已复制')}
@@ -100,7 +113,7 @@ document.addEventListener('click',event=>{
  const b=event.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-qr'))showQR(profiles[b.dataset.qr]);
  if(b.hasAttribute('data-copy-profile')){
-  const p=profiles[b.dataset.copyProfile];copyValue(p.code,p.icon==='bilibili'?'UID':'账号');
+  const p=profiles[b.dataset.copyProfile];copyValue(p.code,p.copyLabel);
  }
  if(b.dataset.act==='share-video')copyValue(location.origin+location.pathname+location.hash,'链接');
 });

@@ -52,53 +52,78 @@ nav{gap:clamp(18px,2.35vw,36px)}
 .signal img{position:relative;filter:drop-shadow(0 0 12px #baff4429)}
 .signal i{width:24px;height:44px;border:3px solid var(--lime);border-right:0;border-radius:100% 0 0 100%;mask-image:linear-gradient(90deg,black,transparent);opacity:.82}
 .signal i:last-child{transform:rotate(180deg)}
-.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.account{background:#111315;border-radius:15px;border:1px solid var(--line);padding:clamp(20px,2.3vw,32px);display:flex;flex-direction:column}
-.account-top{gap:16px}
-.account-icon{width:52px;height:52px;display:grid;place-items:center;background:#242629;border-radius:13px;color:var(--fg)}
+.accounts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,24px)}
+.account{background:#111315;border-radius:16px;border:1px solid var(--line);padding:clamp(20px,2.1vw,28px) clamp(20px,2.3vw,32px) 12px;transition:border-color .2s}
+.account:hover,.account:focus-within{border-color:#45494c}
+.account-top,.account-links{justify-content:space-between;gap:12px}
+.account-brand{display:flex;gap:14px;align-items:center}
+.account-icon{width:50px;height:50px;display:grid;place-items:center;border-radius:13px;color:white}
+.account-icon.channels{background:#372819;color:#ffab4a}
+.account-icon.douyin{background:#040507;box-shadow:inset 0 0 0 1px #ffffff1f}
+.account-icon.douyin svg{filter:drop-shadow(-1.5px -1px #25f4ee) drop-shadow(1.5px 1px #fe2c55)}
+.account-icon.xiaohongshu{background:#f31e42}
+.account-icon.xiaohongshu svg{width:84%;height:auto}
 .account-icon.bilibili{background:#0f2a36;color:#6fdaff}
-.account-top h2{font-size:1.35rem;letter-spacing:0}
+.account-top h2{font-size:1.26rem;letter-spacing:0;line-height:1.42}
 .account-top span{color:var(--low);font-size:.96rem}
-.qr-open{border-radius:8px;overflow:hidden;margin-left:auto;background:white}
-.qr-open:hover{transform:scale(1.05)}
-.qr-open img,.qr-panel img{display:block;image-rendering:pixelated}
-.account p{flex:1;color:#c2c6cb;padding:22px 0 25px}
-.account-links{border-top:1px solid #ffffff14;padding-top:21px;gap:clamp(12px,1.65vw,24px);flex-wrap:wrap}
-.account-links .btn{min-height:42px;font-size:.94rem;padding-inline:16px}
-.account-links .more{font-size:.89rem;gap:6px}
+.account-info p{color:#c2c6cb;margin-top:14px;font-size:.94rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.account-info a{display:inline-flex;align-items:center;gap:5px}
+.account-info a:hover{color:var(--lime)}
+.qr-open{background:#fff;border-radius:10px;overflow:hidden;flex:none;cursor:zoom-in}
+.qr-open:hover{transform:scale(1.045);box-shadow:0 0 0 2px var(--lime)}
+.qr-open img,.qr-panel img{display:block;background:white}
+.qr-open img{width:clamp(94px,10vw,116px);height:auto}
+.qr-open img.bilibili{padding:5px}
+.account-links{border-top:1px solid #ffffff14;margin-top:20px;padding-top:10px}
+.account-links .more{font-size:.92rem;gap:7px;min-height:44px}
+.account-links .scan{color:var(--lime);font-weight:600}
+.account-links .scan:hover{color:#dcff93}
+@media(max-width:940px){
+ .account{padding:18px 18px 9px}
+ .account-brand{gap:10px}
+ .account-icon{width:44px;height:44px;border-radius:11px}
+ .account-top h2{font-size:1.12rem}
+ .account-top span,.account-info p,.account-links .more{font-size:.89rem}
+ .account-info p{margin-top:10px}
+ .account-links{margin-top:16px;padding-top:7px}
+}
+@media(max-width:760px){
+ .accounts{grid-template-columns:1fr}
+ .qr-open img{width:clamp(90px,25vw,112px)}
+}
+@media(max-width:379px){
+ .account{padding:14px 13px 7px}
+ .account-brand,.account-top{gap:8px}
+ .account-info p{font-size:.82rem}
+ .account-icon{width:38px;height:38px}
+ .qr-open img{width:80px}
+}
 .about-page{padding-bottom:0}
 .about-page .bio{margin-top:50px}
 .about-page .bio a:hover{text-decoration:underline;text-underline-offset:.22em}
-.qr-modal{width:min(352px,92vw)}
+.qr-modal{width:min(368px,92vw)}
 .qr-panel,.copy-panel{padding:18px 24px 25px;text-align:center}
 .qr-panel>div{gap:11px}
 .qr-panel .iconbtn,.copy-panel .iconbtn{margin-left:auto;margin-right:-8px}
-.qr-panel img{margin:12px auto 17px;border-radius:10px;width:min(100%,264px);height:auto}
-.qr-panel p{font-size:.94rem;color:var(--low);margin-top:4px}
+.qr-panel img{margin:12px auto 16px;border-radius:12px;width:min(100%,288px,51dvh);height:auto}
+.qr-panel img.bilibili{padding:14px}
+.qr-panel p{font-size:.9rem;color:#bfc3c8;margin-top:4px;text-wrap:balance}
+.qr-panel .btn{margin:17px auto 0;min-height:44px;font-size:.94rem}
+.qr-panel>div svg:first-child{color:var(--lime)}
+@media(max-width:400px){.qr-panel{padding-inline:17px}.qr-panel p{font-size:.84rem}}
 .copy-panel input{display:block;width:100%;padding:12px;margin-top:12px;background:#090a0c;border:1px solid var(--line);border-radius:8px}
 @media(min-width:761px) and (max-width:1080px){
  nav{gap:1.9vw;font-size:.94rem}
  .bar{gap:12px}
- .accounts{gap:18px}
- .account-links{gap:14px}
- .account-links .btn{padding-inline:12px}
 }
 @media(min-width:761px) and (max-width:965px){
  nav{gap:1.75vw;font-size:.91rem}
  .bar{gap:10px}
- .account-links .more svg{display:none}
- .account-links .btn{font-size:.86rem;gap:5px}
- .account-links .more{font-size:.84rem}
- .account-links{gap:12px}
 }
 @media(max-width:880px){
  .gallery .clip-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .account-links .btn{width:100%}
- .account-links{justify-content:space-between;gap:8px}
 }
 @media(max-width:760px){
- .accounts{grid-template-columns:1fr;gap:16px}
- .account-links .btn{width:max-content}
  .about-head{margin-bottom:24px;min-height:auto}
  .signal{display:none}
  .about-head p{font-size:.95rem;line-height:1.75}
@@ -142,22 +167,11 @@ nav{gap:clamp(18px,2.35vw,36px)}
  .shelf+.archive .filters{width:100%;justify-content:space-between}
  .shelf+.archive .filters button[data-filter=saved]{margin-left:auto;padding:7px 10px}
  .shelf+.archive .filters button[data-filter=saved]:before{display:none}
- .account-top{gap:13px}
- .account-icon{width:45px;height:45px}
- .account-top h2{font-size:1.16rem}
- .qr-open img{width:72px;height:72px}
- .account p{padding:16px 0 18px;font-size:.93rem}
- .account-links{padding-top:16px}
- .account-links .btn{padding-inline:11px;font-size:.86rem;gap:4px}
- .account-links .more{font-size:.83rem;gap:4px}
- .account-links .more svg{display:none}
- .account{padding:18px}
  .foot{gap:10px}
 }
 @media(max-width:379px){
  .foot img,.foot .small svg,.gallery-head .more svg:first-child{display:none}
  .clip-meta{gap:5px}
  .video-filters button{font-size:.85rem;padding-inline:6px}
- .account-links .btn{width:100%}
  :is(.shelf,.watch) .clip-meta span{display:none}
 }
