@@ -8,6 +8,9 @@ const products=[
   categories:[['AI 资源',8],['电子书籍',2],['学习资料',3],['设计素材',7]]}
 ];
 const entries=[
+ {id:'wechat-md',type:'tools',date:'2027.01.02',title:'公众号排版',tag:'图文创作',
+  intro:'微信公众号排版，支持 Markdown。微信排版 WeChat MD',
+  url:'https://wechat-md-formatter-08119.app.workbuddy.host/?sharecode=ERVWB32RI5'},
  {id:'quiet',type:'notes',date:'2027.01.01',title:'好用的小工具，为什么都很安静？',tag:'设计',next:'prompter',
   intro:'用完就能关掉的工具，下次反而更容易被想起。',
   body:[

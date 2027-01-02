@@ -46,7 +46,7 @@ const draft=()=>storage.read('speech',demoText);
 const chars=s=>(s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*|[\p{L}\p{N}]/gu)||[]).length;
 function toolPage(e){
  return `<section class="wrap tool"><div class="reading-bar">${back('tools')}${bookmark(e)}</div><h1>${e.title}</h1><p class="summary">${e.intro}</p>
- <div id="desk"></div><div class="inline tool-other">${entries.filter(v=>v.type==='tools'&&v.id!==e.id).map(v=>`<a href="#/${v.id}">${v.title}</a>`).join('')}</div></section>`;
+ <div id="desk"></div><div class="inline tool-other">${entries.filter(v=>v.type==='tools'&&v.id!==e.id).map(v=>`<a ${entryLink(v)}>${entryName(v)}</a>`).join('')}</div></section>`;
 }
 function mountTool(e){
  if(e.id==='cover')return cropper();

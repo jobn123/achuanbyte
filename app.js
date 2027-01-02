@@ -105,16 +105,23 @@ function bookmark(e){
  const yes=saved.has(e.id);
  return `<button type="button" class="iconbtn bookmark" data-save="${e.id}" aria-label="${yes?'取消收藏':'收藏'}《${esc(e.title)}》" title="${yes?'取消收藏':'收藏'}" aria-pressed="${yes}">${ic('saved',18)}</button>`
 }
+function entryLink(e){
+ return e.url?'href="'+esc(e.url)+'" '+external+' title="在新标签页打开"':'href="#/'+esc(e.id)+'"';
+}
+function entryName(e){
+ return esc(e.title)+(e.url?'<span class="out-icon">'+ic('out',15)+'<span class="pixeltext">（在新标签页打开）</span></span>':'');
+}
 function rows(items,home){
- return items.map(e=>`<div class="row"><a class="entry" href="#/${e.id}"><time>${e.date}</time>
- <span class="category">${ic(e.type,18)}${sections[e.type]}</span><span class="entry-title">${esc(e.title)}</span><span class="row-tag">${!home&&e.type==='lab'?e.status:e.tag}</span></a>${bookmark(e)}</div>`).join('')||`<div class="empty">${ic('saved',28)}<h3>还没有收藏</h3><p>点击内容右侧的书签，就能在这台设备上找到它。</p></div>`
+ return items.map(e=>`<div class="row"><a class="entry" ${entryLink(e)}><time>${e.date}</time>
+ <span class="category">${ic(e.type,18)}${sections[e.type]}</span><span class="entry-title">${entryName(e)}</span><span class="row-tag">${!home&&e.type==='lab'?e.status:e.tag}</span></a>${bookmark(e)}</div>`).join('')||`<div class="empty">${ic('saved',28)}<h3>还没有收藏</h3><p>点击内容右侧的书签，就能在这台设备上找到它。</p></div>`
 }
 function renderList(){
  const home=current==='home';
  if(current==='videos')updateGallery();
  else{
  const source=home&&filter==='saved'?catalog:entries;
- const list=source.filter(e=>(home||e.type===current)&&(filter==='all'||(filter==='saved'?saved.has(e.id):e.type===filter)));
+ // 首页默认只列站内更新，切到工具箱或收藏后也能打开外部工具。
+ const list=source.filter(e=>!(home&&filter==='all'&&e.url)&&(home||e.type===current)&&(filter==='all'||(filter==='saved'?saved.has(e.id):e.type===filter)));
  $('#posts').innerHTML=rows(list,home);
  }
  $$('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',filter===x.dataset.filter));
@@ -129,7 +136,7 @@ function archive(id){
 function back(id){return `<a class="back" href="${pathFor(id)}" data-back="${id}">${ic('back',18)}${sections[id]}</a>`}
 function related(e){
  const next=mapID[e.next];
- return `<aside class="related"><span>${mark}${next.type==='tools'?'试试相关工具':'接着读'}</span><a href="#/${next.id}"><strong>${next.title}</strong>${next.intro}</a></aside>`
+ return `<aside class="related"><span>${mark}${next.type==='tools'?'试试相关工具':'接着读'}</span><a ${entryLink(next)}><strong>${entryName(next)}</strong>${next.intro}</a></aside>`
 }
 function article(e){
  return `<section class="reading wrap"><div class="read-progress"></div><div class="reading-bar">${back(e.type)}${bookmark(e)}</div>
@@ -167,6 +174,7 @@ if('scrollRestoration' in history)history.scrollRestoration='manual';
 function render(){
  // 旧收藏和分享链接直接定位到合并后的页面，不增加返回记录。
  if(location.hash==='#/follow')history.replaceState(history.state,'','#/about');
+ if(mapID[location.hash.slice(2)]?.url)history.replaceState(history.state,'','#/tools');
  const id=location.hash.slice(2)||'home';
  if(!Object.hasOwn(mapID,id)&&!Object.hasOwn(sections,id)){location.replace('#/');return}
  if(modal.open)hideDialog();toggleMenu(false);
@@ -220,7 +228,7 @@ document.addEventListener('click',ev=>{
   case 'close':hideDialog();break;
   case 'top':topOfPage();break;
   case 'random':{
-   const pool=entries.filter(e=>(current==='home'||e.type==='notes')&&e.id!==randomPrev);
+   const pool=entries.filter(e=>!e.url&&(current==='home'||e.type==='notes')&&e.id!==randomPrev);
    randomPrev=pool[Math.floor(Math.random()*pool.length)].id; location.hash='/'+randomPrev;break;
   }
  }
@@ -247,7 +255,7 @@ function openSearch(){
   const q=input.value.toLowerCase().trim().split(/\s+/);
   const candidates=q[0]?[...productSearch,aboutSearch,...catalog]:[...catalog,...productSearch,aboutSearch];
   const results=candidates.filter(e=>q.every(w=>[e.title,e.tag,e.tag?.replaceAll(' ',''),sections[e.type],e.intro,...(e.body||[])].join(' ').toLowerCase().includes(w)));
-  $('#hits').innerHTML=results.map(e=>`<a href="#/${e.id}">${ic(e.type)}<span>${esc(e.title)}</span><small>${e.type==='about'?'个人介绍与账号':sections[e.type]}</small></a>`).join('')||'<div class="empty">没有匹配的内容，换个词试试。</div>';
+  $('#hits').innerHTML=results.map(e=>`<a ${entryLink(e)}>${ic(e.type)}<span>${entryName(e)}</span><small>${e.type==='about'?'个人介绍与账号':sections[e.type]}</small></a>`).join('')||'<div class="empty">没有匹配的内容，换个词试试。</div>';
   links=$$('#hits a');select(0)
  }
  input.oninput=find;input.onkeydown=ev=>{if(ev.isComposing)return;if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){ev.preventDefault();select(index+(ev.key==='ArrowUp'?-1:1))}if(ev.key==='Enter')links[index]?.click()};
