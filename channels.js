@@ -12,6 +12,7 @@ const profiles=[
 const featuredCount=3;
 const coverURL=v=>'./covers/'+v.bv+'.webp';
 const videos=[
+ ['BV1amm3zdECL','2027.01.02','01:08','AI 教程','AI时代，人人都应该有自己的网站。','个人网站 建站'],
  ['BV1ZHmUzTEX4','2026.12.16','01:30','AI 教程','想做副业小工具不会搭？工作台一键做出能跑的页面','豆包工作台'],
  ['BV18mCjz4EtG','2026.12.10','02:17','AI 教程','怕需求总变卦？交给豆包工作台','拆解需求清单'],
  ['BV1Ym1kzgEcT','2026.12.02','02:27','AI 教程','副业报价算不清白干？豆包工作台一键算保本价','Agent'],
