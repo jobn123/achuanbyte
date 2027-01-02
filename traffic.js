@@ -1,8 +1,8 @@
 'use strict';
 // 在路由完成首次渲染后执行。使用百度统计的手动 PV 模式，后台不要再启用自动 SPA 统计。
 (()=>{
- const site=document.querySelector('script[data-baidu-site]')?.dataset.baiduSite;
- if(!/^[a-f0-9]{32}$/i.test(site)||!['achuanbyte.cn','www.achuanbyte.cn'].includes(location.hostname))return;
+ const source=document.currentScript?.dataset.baiduSrc||document.querySelector('script[data-baidu-src]')?.dataset.baiduSrc;
+ if(!/^https:\/\/hm\.baidu\.com\/hm\.js\?[a-f0-9]{32}$/i.test(source)||!['achuanbyte.cn','www.achuanbyte.cn'].includes(location.hostname))return;
 
  const panel=$('#analytics-choice');
  const pref='analytics';
@@ -30,8 +30,16 @@
   page();
   const hm=document.createElement('script');
   hm.async=true;
-  hm.src='https://hm.baidu.com/hm.js?'+site;
-  hm.onerror=()=>{started=false};
+  hm.src=source;
+  hm.onerror=()=>{
+   started=false;
+   console.warn('百度统计脚本加载失败，本站功能不受影响。');
+  };
+  hm.onload=()=>{
+   // 仅输出初始化状态，方便站长排查第三方脚本被拦截或未生效的问题。
+   if(window._hmt?.push===Array.prototype.push)console.warn('百度统计脚本未接管事件队列。');
+   else console.debug('百度统计脚本已初始化。');
+  };
   document.head.append(hm);
  }
  function choose(next,save){

@@ -1,7 +1,7 @@
 // 公开站点的导航、产品和内容。
 const sections={home:'首页',notes:'想法',videos:'视频',lab:'副业实验',products:'产品',tools:'工具箱',about:'关于我'};
 const products=[
- {title:'拾云',tag:'网盘资源分享',url:'https://pan.achuanbyte.cn/',
+ {id:'shiyun',title:'拾云',tag:'网盘资源分享',url:'https://pan.achuanbyte.cn/',
   intro:'查找 AI 教程、电子书和设计素材。',
   detail:'搜「剪辑」找教程，按夸克网盘、百度网盘等来源筛选。喜欢的资源可以先收藏，下次接着看。',
   icon:'shiyun.svg',scene:'shiyun-sky.svg',

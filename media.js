@@ -21,7 +21,7 @@ function productLogo(p){
  return `<img class="product-logo" src="./${esc(p.icon)}" width="56" height="56" alt="">`;
 }
 function productLink(p){
- return `<a class="btn visit-product" href="${esc(p.url)}" ${external}>打开${esc(p.title)} ${ic('out',16)}</a>`;
+ return `<a class="btn visit-product" id="product-${esc(p.id)}" href="${esc(p.url)}" ${external}>打开${esc(p.title)} ${ic('out',16)}</a>`;
 }
 function productPreview(p){
  const browse=esc(new URL('browse',p.url).href);
@@ -132,12 +132,12 @@ function accountCards(){
    <p>${p.url?`<a href="${esc(p.url)}" ${external} aria-label="打开${esc(p.name)}主页">${esc(p.copyLabel)} ${esc(p.code)} ${ic('out',15)}</a>`:
     p.code===p.handle?`用${esc(p.app)}扫一扫`:`${esc(p.copyLabel)} ${esc(p.code)}`}</p>
   </div>
-  <button class="qr-open" data-qr="${index}" title="放大二维码" aria-label="放大${esc(p.name)}二维码" aria-haspopup="dialog">
+  <button class="qr-open" id="qr-${esc(p.icon)}" data-qr="${index}" title="放大二维码" aria-label="放大${esc(p.name)}二维码" aria-haspopup="dialog">
    <img class="${p.icon}" src="${esc(p.preview||p.qr)}" alt="" width="112" height="112" decoding="async">
   </button>
  </div>
  <div class="account-links">
-  <button class="more scan" data-qr="${index}" aria-label="扫码关注${esc(p.name)}" aria-haspopup="dialog">${ic('qr',18)}扫码关注</button>
+  <button class="more scan" id="scan-${esc(p.icon)}" data-qr="${index}" aria-label="扫码关注${esc(p.name)}" aria-haspopup="dialog">${ic('qr',18)}扫码关注</button>
   <button class="more" data-copy-profile="${index}" title="${esc(p.code)}">${ic('copy',16)}复制${p.copyLabel==='UID'?' UID':esc(p.copyLabel)}</button>
  </div>
  </section>`).join('')}</div>`;

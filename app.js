@@ -112,7 +112,7 @@ function entryName(e){
  return esc(e.title)+(e.url?'<span class="out-icon">'+ic('out',15)+'<span class="pixeltext">（在新标签页打开）</span></span>':'');
 }
 function rows(items,home){
- return items.map(e=>`<div class="row"><a class="entry" ${entryLink(e)}><time>${e.date}</time>
+ return items.map(e=>`<div class="row"><a class="entry" ${e.type==='tools'?'id="tool-'+esc(e.id)+'" ':''}${entryLink(e)}><time>${e.date}</time>
  <span class="category">${ic(e.type,18)}${sections[e.type]}</span><span class="entry-title">${entryName(e)}</span><span class="row-tag">${!home&&e.type==='lab'?e.status:e.tag}</span></a>${bookmark(e)}</div>`).join('')||`<div class="empty">${ic('saved',28)}<h3>还没有收藏</h3><p>点击内容右侧的书签，就能在这台设备上找到它。</p></div>`
 }
 function renderList(){
