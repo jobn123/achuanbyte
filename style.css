@@ -395,3 +395,12 @@ select{appearance:none;background:linear-gradient(45deg,transparent 50%,#bbb 50%
  .controlbar label{flex-direction:column}
 }
 
+
+/* 只在未选择或访客主动修改设置时出现。 */
+#analytics-choice{position:fixed;z-index:8;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:min(365px,calc(100vw - 32px));padding:15px 17px 12px;border:1px solid #3b4146;border-radius:13px;box-shadow:0 8px 30px #0007;background:#15181b;color:#dbe0e3;font-size:.9rem;line-height:1.65}
+#analytics-choice div{display:flex;gap:10px;justify-content:flex-end;margin-top:10px}
+#analytics-choice button{min-width:78px;min-height:38px;border:1px solid #52595d;border-radius:8px;color:var(--fg)}
+#analytics-choice button:hover,#analytics-choice button:focus-visible{color:var(--lime);border-color:var(--lime)}
+[data-stats-settings]{color:var(--lime);text-decoration:underline;text-underline-offset:.22em;font-size:.95rem}
+body:has(#analytics-choice:not([hidden])) footer{padding-bottom:165px}
+body.full #analytics-choice{display:none}
